@@ -460,6 +460,10 @@ npm run site:seed  && npm test                             # everything else, on
   fails a scenario on a JavaScript error, and `WEBSHIP_STEP_TIMEOUT=<ms>`
   changes the step timeout of webship-js (45 seconds).
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 [MIT](LICENSE) © Webship.co
