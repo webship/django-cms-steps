@@ -2,6 +2,10 @@
 
 # django-cms-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/django-cms-steps) · [GitHub](https://github.com/webship/django-cms-steps) · [Issues](https://github.com/webship/django-cms-steps/issues) · [Releases](https://github.com/webship/django-cms-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/django-cms-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Step definitions for testing [django CMS](https://www.django-cms.org/) sites
 with [webship-js](https://www.npmjs.com/package/webship-js) (Cucumber and
 Playwright): log in by a registry handle, the toolbar and its menus, the modal
@@ -195,6 +199,10 @@ npm install --save-dev webship-js @webship-js/django-cms-steps
 
 `webship-js` is a peer dependency of `@webship-js/django-cms-steps`.
 
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-django-cms`](https://webship.co/docs/webship-workspace/1.0.x/plugins/django-cms) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-django-cms#install).
+
 ## Quick start
 
 Add the steps of this package to the `require` array of your `cucumber.js`,
@@ -267,6 +275,17 @@ All keys are optional.
 
 The toolbar, the modal, the sideframe, the structure board and the page tree
 are django CMS's own markup and need no configuration.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of django CMS (the build makes them with its own tools).
+
+| User | Role in django CMS | What they can do |
+| --- | --- | --- |
+| `administrator` | superuser | Everything |
+| `editor` | staff + group Editors (page permissions) | Edits and publishes pages |
+
+Roles as django CMS documents them: https://docs.django-cms.org/en/latest/explanation/permissions.html
 
 ## Test users
 
